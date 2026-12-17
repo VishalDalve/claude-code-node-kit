@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "anthropic.claude-code",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig",
+    "orta.vscode-jest",
+    "mongodb.mongodb-vscode",
+    "ckolkman.vscode-postgres",
+    "DigitalBrainstem.javascript-ejs-support",
+    "eamodio.gitlens",
+    "bierner.markdown-mermaid"
+  ]
+}
