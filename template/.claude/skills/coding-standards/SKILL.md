@@ -17,6 +17,8 @@ Apply the **core rules** below always. Then read only the reference files that m
 | MongoDB / Mongoose | `references/mongodb.md` |
 | `.ejs` views | `references/ejs.md` |
 | New classes, interfaces, module boundaries | `references/design.md` |
+| Login, passwords, JWT, sessions, reset/verify tokens, roles | `references/auth.md` |
+| Microservices, queues/workers, cron jobs, health checks, Docker | `references/services-and-workers.md` |
 
 Detect the stack from `package.json` and `CLAUDE.md`. Match existing project conventions over these defaults when they conflict, unless the convention is a security or correctness bug — then flag it.
 

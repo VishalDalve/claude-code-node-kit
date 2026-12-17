@@ -40,6 +40,7 @@ Each phase has a gate. Do not start the next phase until the gate passes. Start 
 - [ ] Errors handled, logged with context, no PII/secrets in logs
 - [ ] Observability added as planned (logs/metrics/Sentry context)
 - [ ] API/docs/README updated if behaviour changed
+- [ ] `docs/ai/ARCHITECTURE.md` updated if flows, services, schema, env vars or canonical helpers changed
 - [ ] Review report has zero open blockers
 - [ ] STATUS.md and HISTORY.md updated; DECISIONS.md has any new ADR
 

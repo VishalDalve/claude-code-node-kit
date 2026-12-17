@@ -13,7 +13,7 @@ Formatting is **Prettier's** job; correctness rules are **ESLint's** job. They m
    - `npx prettier --check .` → `npx prettier --write .` (only on changed files if the repo isn't formatted yet: `git diff --name-only --diff-filter=ACMR <base>... | xargs npx prettier --write --ignore-unknown`)
    - `npx eslint . --max-warnings=0` → `npx eslint . --fix`
    - `npx tsc --noEmit` (TS projects)
-2. Fix remaining ESLint errors by changing code, not by adding `eslint-disable`. If a rule is genuinely wrong for a line, use `// eslint-disable-next-line <rule> -- <reason>` and tell the user.
+2. Fix remaining ESLint errors by changing code, not by adding `eslint-disable`. If a rule is genuinely wrong for a line, put `// eslint-disable-next-line <rule> -- <reason>` on its own line above it and tell the user. Never use trailing `// eslint-disable-line` comments: Prettier can move them onto another line, where they silently stop applying.
 3. Never reformat files unrelated to the current change in a feature commit — that belongs in a separate `style:` commit.
 4. Show the final clean output of all three commands.
 

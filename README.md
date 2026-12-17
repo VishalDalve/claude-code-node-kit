@@ -28,7 +28,7 @@ CLAUDE.md                         ← project memory, loaded every session (fill
     plan-feature/                 ← requirements, FR/NFR, HLD/LLD mermaid, API, data model, tasks
       templates/PLAN.md
       templates/ACCEPTANCE.md
-    coding-standards/             ← core rules + references/{typescript,javascript,express,nestjs,postgresql,mongodb,ejs,design}.md
+    coding-standards/             ← core rules + references/{typescript,javascript,express,nestjs,postgresql,mongodb,ejs,design,auth,services-and-workers}.md
     write-tests/                  ← Jest unit/integration/e2e + jest.config templates
     review-changes/               ← severity-ranked review checklist (+ CodeRabbit CLI if installed)
     format-code/                  ← Prettier + ESLint flat config + husky/lint-staged + VS Code templates
@@ -38,6 +38,7 @@ docs/ai/
   STATUS.md                       ← ≤80-line working memory, imported into every session
   HISTORY.md                      ← completed features, one block each (not auto-loaded)
   DECISIONS.md                    ← lightweight ADRs (not auto-loaded)
+  ARCHITECTURE.md                 ← system map, key flows, env vars, canonical helpers, troubleshooting (read on demand)
 docs/features/<NNN>-<slug>/       ← PLAN.md + ACCEPTANCE.md per feature (created by plan-feature)
 ```
 
@@ -58,7 +59,7 @@ Skills also trigger automatically from their descriptions (e.g. "write tests for
 1. **STATUS.md** is the memory, not the chat. It's updated after every task and imported into every session, so `/clear` costs nothing.
 2. **Progressive disclosure**: skills load only their short `SKILL.md`; reference files (e.g. `mongodb.md`) are read only when the task touches that tech.
 3. **Subagents** for wide searches and big reviews keep the main context small.
-4. HISTORY.md and DECISIONS.md are read on demand, never auto-loaded.
+4. HISTORY.md, DECISIONS.md and ARCHITECTURE.md are read on demand, never auto-loaded. Architecture detail lives there instead of in CLAUDE.md, so it costs no context until a task needs it.
 
 ## Guardrails: what the AI cannot do
 
@@ -132,7 +133,15 @@ Star counts fetched from the GitHub API on **2026-12-17**. Stars measure popular
 | [trailofbits/skills](https://github.com/trailofbits/skills) | 9k | Security research / audit skills | ✅ For fintech/security-sensitive changes |
 | [kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net) | 2k | Pre-execution guard for destructive commands | Alternative/second opinion to `guard-bash.mjs` |
 
+Also reviewed: [clintgallivan/ai-enabled-nodejs-microservices-starter](https://github.com/clintgallivan/ai-enabled-nodejs-microservices-starter) (18★), an Express + Prisma + Redis microservices starter with CLAUDE.md and Cursor context files. Ideas adapted from it: the auth/session reference, the services & workers reference, the ARCHITECTURE.md "canonical helpers" and "troubleshooting" sections, and the `eslint-disable-next-line` placement rule.
+
 Rule of thumb: **one workflow framework** (this kit, or superpowers, or spec-kit/BMAD) + a few focused tools (ponytail, Context7, Serena, ccusage). Stacking frameworks gives Claude conflicting instructions and burns context.
+
+## Using Cursor, Copilot or Codex too (optional)
+
+Don't keep several copies of the same rules (CLAUDE.md, .cursorrules, a cursor context file…) in sync by hand; they drift. Use one source:
+1. Move the shared, tool-neutral rules (project facts, commands, working rules) into `AGENTS.md`, which Codex, Cursor and Copilot can read (check your tool's version).
+2. Replace that content in `CLAUDE.md` with one line, `@AGENTS.md`, which Claude Code imports. Keep only Claude-specific notes in CLAUDE.md.
 
 ## Install globally instead of per project (optional)
 
