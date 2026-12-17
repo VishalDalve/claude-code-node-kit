@@ -143,9 +143,14 @@ Don't keep several copies of the same rules (CLAUDE.md, .cursorrules, a cursor c
 1. Move the shared, tool-neutral rules (project facts, commands, working rules) into `AGENTS.md`, which Codex, Cursor and Copilot can read (check your tool's version).
 2. Replace that content in `CLAUDE.md` with one line, `@AGENTS.md`, which Claude Code imports. Keep only Claude-specific notes in CLAUDE.md.
 
-## Install globally instead of per project (optional)
+## Use the skills in every project (optional)
 
-Skills in `~/.claude/skills/` are available in every project. You can copy `template/.claude/skills/*` there; keep `settings.json`, hooks, CLAUDE.md and docs per project so each repo carries its own guardrails and memory in git.
+```bash
+./install.sh --global
+```
+Copies the kit's skills into `~/.claude/skills/`, so they work in any folder. Re-run it after updating the kit. Keep `settings.json`, hooks, CLAUDE.md and docs per project, so each repo carries its own guardrails and memory in git.
+
+Handy shortcut in `~/.zshrc`: `alias ckit="/path/to/claude-code-node-kit/install.sh"`, then `ckit .` in any project.
 
 ## Updating the kit
 Edit files under `template/`, run `node --test`, then `./install.sh <project> --force` to refresh hooks/skills/RULES in existing projects (your CLAUDE.md, STATUS.md and settings.json are never overwritten).

@@ -3,10 +3,27 @@
 #   ./install.sh /path/to/project            # never overwrites existing files
 #   ./install.sh /path/to/project --dry-run  # show what would happen
 #   ./install.sh /path/to/project --force    # overwrite kit-owned files (.claude/hooks, .claude/skills, docs/ai/RULES.md)
+#   ./install.sh --global                    # kit skills into ~/.claude/skills for every project
 set -euo pipefail
 
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$KIT_DIR/template"
+
+# ./install.sh --global : copy the kit's skills into ~/.claude/skills so they work in every project.
+# Replaces only the kit's own skill folders; your other skills are untouched. Re-run after updating the kit.
+if [[ "${1:-}" == "--global" ]]; then
+  DEST="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
+  mkdir -p "$DEST"
+  for skill in "$SRC/.claude/skills/"*/; do
+    name="$(basename "$skill")"
+    rm -rf "${DEST:?}/$name"
+    cp -R "$skill" "$DEST/$name"
+    echo "global  $DEST/$name"
+  done
+  echo "Done. Kit skills are available in every project. Guardrails, rules and STATUS.md stay per project: run $0 <project>."
+  exit 0
+fi
+
 TARGET="${1:-}"
 MODE="${2:-}"
 
